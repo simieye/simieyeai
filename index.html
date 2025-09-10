@@ -66,6 +66,20 @@
             <a class="border border-white/20 px-4 py-3 rounded-lg hover:bg-white/5 transition" href="#">预约演示</a>
           </div>
 
+          <div class="mt-6 p-4 rounded-xl bg-white/5 card-shadow space-y-3">
+            <div class="text-sm text-gray-300">AI 文案生成（调用后台 API）</div>
+            <div class="flex gap-2">
+              <input id="aiPrompt" class="flex-1 px-3 py-2 rounded bg-black/30 border border-white/10" placeholder="输入你的产品/场景，例如：坚果零食 出海 Costco" />
+              <select id="aiLang" class="px-2 py-2 rounded bg-black/30 border border-white/10">
+                <option value="zh">中</option>
+                <option value="en">EN</option>
+                <option value="ru">RU</option>
+              </select>
+              <button id="aiBtn" class="brand-gradient text-black px-4 rounded">生成</button>
+            </div>
+            <pre id="aiOutput" class="text-sm text-gray-200 whitespace-pre-wrap bg-black/20 p-3 rounded h-40 overflow-auto"></pre>
+          </div>
+
           <div class="flex items-center gap-6 mt-6 text-sm text-gray-400">
             <div class="flex items-center gap-3">
               <div class="w-8 h-8 bg-white/6 rounded flex items-center justify-center">AWS</div>
@@ -331,6 +345,30 @@
       if(v === 'en') alert('切换到 English（示意）：需要多语言内容替换与本地化');
       if(v === 'ru') alert('切换到 Русский（示意）：需要多语言内容替换与本地化');
       if(v === 'zh') alert('切换到 简体中文（示意）');
+    });
+
+    // AI generate handler (use relative URL for Vercel)
+    const aiBtn = document.getElementById('aiBtn');
+    const aiPrompt = document.getElementById('aiPrompt');
+    const aiOutput = document.getElementById('aiOutput');
+    const aiLang = document.getElementById('aiLang');
+    aiBtn?.addEventListener('click', async () => {
+      aiOutput.textContent = '生成中...';
+      try {
+        const res = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: aiPrompt.value, lang: aiLang.value })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          aiOutput.textContent = data.content;
+        } else {
+          aiOutput.textContent = '错误：' + (data.error?.message || JSON.stringify(data.error));
+        }
+      } catch (err) {
+        aiOutput.textContent = '请求失败：' + err.message;
+      }
     });
   </script>
 </body>
