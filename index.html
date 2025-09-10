@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI太极系统 — 原型</title>
+  <meta name="description" content="Simieye AI太极系统：64智能体驱动品牌出海 — 原型页面" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230f1740'/%3E%3Ctext x='32' y='40' font-size='28' text-anchor='middle' fill='%23FFD700'%3E%E2%98%AF%3C/text%3E%3C/svg%3E" type="image/svg+xml" />
+  <!-- Tailwind CDN (for prototype only) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom brand gradient */
+    .brand-gradient { background-image: linear-gradient(90deg,#FFD700,#C41E3A); }
+    .bg-deep { background: #0f1740; } /* darker than #1A237E for contrast */
+    .card-shadow { box-shadow: 0 6px 18px rgba(2,6,23,0.45); }
+    /* Simple eight-trigram animation placeholder */
+    @keyframes spin-slow { from { transform: rotate(0);} to { transform: rotate(360deg);} }
+    .bagua-anim { animation: spin-slow 22s linear infinite; }
+  </style>
+</head>
+<body class="antialiased text-gray-100 bg-deep">
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-deep/60 backdrop-blur-md border-b border-deep/30">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">☯</div>
+          <div>
+            <div class="text-lg font-semibold">AI太极系统</div>
+            <div class="text-xs text-gray-300">64 Agents · I Ching · AIGC</div>
+          </div>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-gray-200">
+        <a href="#hero" class="hover:underline">首页</a>
+        <a href="#features" class="hover:underline">功能</a>
+        <a href="#iching" class="hover:underline">易经智慧</a>
+        <a href="#cases" class="hover:underline">案例</a>
+        <a href="#pricing" class="hover:underline">定价</a>
+        <a href="#investors" class="hover:underline">投资者</a>
+        <div class="ml-2 flex items-center gap-2">
+          <select id="langSelect" class="bg-deep/40 border border-deep/30 text-sm rounded px-2 py-1">
+            <option value="zh">中</option>
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+          <a href="#" class="brand-gradient text-deep-900 px-3 py-2 rounded font-medium hover:scale-105 transform transition">免费试用</a>
+        </div>
+      </nav>
+      <div class="md:hidden">
+        <button id="mobileMenuBtn" class="p-2 rounded bg-white/6">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28">
+    <!-- Hero -->
+    <section id="hero" class="relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">AI太极系统：64智能体驱动品牌出海</h1>
+          <p class="text-lg text-gray-300 max-w-xl">通过多智能体协同与易经智慧，赋能中国工厂高效进入全球市场。AIGC 海报、短视频、关键词矩阵一键生成。</p>
+          <div class="flex flex-wrap gap-3">
+            <a class="brand-gradient text-black px-5 py-3 rounded-lg shadow hover:scale-105 transition" href="#">立即免费试用</a>
+            <a class="border border-white/20 px-4 py-3 rounded-lg hover:bg-white/5 transition" href="#">下载案例</a>
+            <a class="border border-white/20 px-4 py-3 rounded-lg hover:bg-white/5 transition" href="#">预约演示</a>
+          </div>
+
+          <div class="flex items-center gap-6 mt-6 text-sm text-gray-400">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 bg-white/6 rounded flex items-center justify-center">AWS</div>
+              <div class="w-8 h-8 bg-white/6 rounded flex items-center justify-center">Azure</div>
+              <div class="w-8 h-8 bg-white/6 rounded flex items-center justify-center">Costco</div>
+            </div>
+            <div>服务 300+ 中国工厂 · 10+ 跨境平台</div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="card-shadow rounded-xl overflow-hidden bg-gradient-to-b from-white/5 to-white/3 p-2">
+            <div class="relative w-full h-64 md:h-96 bg-black/30 flex items-center justify-center">
+              <!-- Bagua animated placeholder -->
+              <div class="bagua-anim w-40 h-40 rounded-full border border-white/10 flex items-center justify-center">
+                <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="80" cy="80" r="78" stroke="url(#g)" stroke-width="2" />
+                  <defs>
+                    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FFD700"/><stop offset="1" stop-color="#C41E3A"/></linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="absolute bottom-4 left-4 text-xs text-gray-300">AIGC Demo · 海报 / 短视频</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-6">64 智能体协同，重构跨境营销</h2>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <article class="p-6 rounded-xl bg-white/5 card-shadow">
+            <div class="text-2xl">📡</div>
+            <h3 class="mt-4 font-semibold">感知智能体（16）</h3>
+            <p class="mt-2 text-sm text-gray-300">实时采集 Google Trends、5118 数据，提升竞争分析速度。</p>
+          </article>
+
+          <article class="p-6 rounded-xl bg-white/5 card-shadow">
+            <div class="text-2xl">🧠</div>
+            <h3 class="mt-4 font-semibold">决策智能体（16）</h3>
+            <p class="mt-2 text-sm text-gray-300">优化关键词矩阵与 TikTok 内容，个性化提升 30%。</p>
+          </article>
+
+          <article class="p-6 rounded-xl bg-white/5 card-shadow">
+            <div class="text-2xl">🚀</div>
+            <h3 class="mt-4 font-semibold">行动智能体（24）</h3>
+            <p class="mt-2 text-sm text-gray-300">执行 AISEO、冷邮件与社媒投放，转化率提升 25%。</p>
+          </article>
+
+          <article class="p-6 rounded-xl bg-white/5 card-shadow">
+            <div class="text-2xl">⚙️</div>
+            <h3 class="mt-4 font-semibold">管理智能体（8）</h3>
+            <p class="mt-2 text-sm text-gray-300">协调智能体矩阵，记录提示链版权，符合 GDPR 和隐私合规。</p>
+          </article>
+        </div>
+        <div class="mt-8 text-center">
+          <a href="#" class="inline-block brand-gradient text-black px-6 py-3 rounded-lg font-medium">探索 64 智能体全景图</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- I Ching -->
+    <section id="iching" class="py-16 bg-white/3">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl font-bold mb-4">易经智慧驱动 AI 营销</h2>
+          <p class="text-gray-200 mb-6">基于八卦实时映射市场态势（乾＝趋势、坎＝风险、离＝情绪），生成可执行的 AIGC 内容与投放策略。</p>
+          <ul class="space-y-3 text-gray-300">
+            <li>🌤️ 乾（趋势）：AISEO 流量增长 +40%</li>
+            <li>🌊 坎（风险）：无效点击降低 -30%</li>
+            <li>🔥 离（情绪）：TikTok 病毒视频转化 +30%</li>
+          </ul>
+          <div class="mt-6">
+            <a class="brand-gradient text-black px-5 py-3 rounded-lg" href="#">立即生成策略</a>
+          </div>
+        </div>
+        <div>
+          <div class="rounded-xl overflow-hidden bg-black/20 p-4 card-shadow">
+            <video controls class="w-full h-64 bg-black rounded" preload="metadata">
+              <source src="/demo/bagua-dashboard.mp4" type="video/mp4">
+              <!-- 文件示意：<20MB MP4 -->
+              您的浏览器不支持视频播放。
+            </video>
+            <div class="mt-3 text-xs text-gray-400">八卦仪表盘演示（中/英/俄字幕可切换）</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cases -->
+    <section id="cases" class="py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-6">成功案例与任务</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-xl bg-white/5 p-4 card-shadow">
+            <img src="https://via.placeholder.com/640x360" alt="case" class="rounded w-full object-cover h-40" />
+            <h3 class="mt-4 font-semibold">坚果零食：进驻 Costco</h3>
+            <p class="text-sm text-gray-300 mt-2">通过 AISEO 与精确投放，季度订单量增长 3.2 倍。</p>
+          </div>
+
+          <div class="rounded-xl bg-white/5 p-4 card-shadow">
+            <img src="https://via.placeholder.com/640x360" alt="case" class="rounded w-full object-cover h-40" />
+            <h3 class="mt-4 font-semibold">电子元器件：出口 DigiKey</h3>
+            <p class="text-sm text-gray-300 mt-2">关键词矩阵与多语言着陆页，提升海外询盘质量。</p>
+          </div>
+
+          <div class="rounded-xl bg-white/5 p-4 card-shadow">
+            <h3 class="font-semibold">热门任务</h3>
+            <ul class="mt-3 space-y-2 text-sm text-gray-300">
+              <li>• AISEO 品牌占位</li>
+              <li>• 冷邮件自动化</li>
+              <li>• TikTok 精准营销</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6 text-center">
+          <a href="#" class="border border-white/20 px-4 py-2 rounded">查看更多案例</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-16 bg-white/6">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-6">灵活定价，适配不同规模企业</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-xl bg-white/4 text-center">
+            <div class="text-sm text-gray-300">免费</div>
+            <div class="text-2xl font-bold mt-2">$0 / 月</div>
+            <p class="text-sm text-gray-300 mt-3">基础工具包：关键词建议、AIGC 海报生成（有限）</p>
+            <div class="mt-4"><a class="px-4 py-2 rounded border border-white/20" href="#">开始使用</a></div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-gradient-to-r from-yellow-300 to-red-600 text-black text-center">
+            <div class="text-sm">最佳选择</div>
+            <div class="text-2xl font-bold mt-2">$200 / 月</div>
+            <p class="mt-3">完整 64 智能体 + AIGC 工具 / 多语言支持</p>
+            <div class="mt-4"><a class="px-4 py-2 rounded bg-white/90 text-deep font-medium" href="#">立即升级</a></div>
+          </div>
+
+          <div class="p-6 rounded-xl bg-white/5 text-center">
+            <div class="text-sm text-gray-300">企业</div>
+            <div class="text-2xl font-bold mt-2">$50,000 / 年</div>
+            <p class="text-sm text-gray-300 mt-3">定制化易经 AI 训练与 API 集成</p>
+            <div class="mt-4"><a class="px-4 py-2 rounded border border-white/20" href="#">联系我们</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Growth & Feedback -->
+    <section id="growth" class="py-16">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-semibold">实时增长面板</h3>
+          <div class="mt-4 bg-white/5 rounded p-4">
+            <div class="flex items-end gap-6">
+              <div>
+                <div class="text-3xl font-bold">+25%</div>
+                <div class="text-sm text-gray-300">月收入增长</div>
+              </div>
+              <div>
+                <div class="text-3xl font-bold">+20%</div>
+                <div class="text-sm text-gray-300">API 用户增长</div>
+              </div>
+            </div>
+            <div class="mt-4 h-36 bg-black/20 rounded flex items-center justify-center text-sm text-gray-400">折线图 / 柱状图 占位</div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold">用户反馈</h3>
+          <div class="mt-4 space-y-4">
+            <blockquote class="p-4 bg-white/5 rounded">“AI太极系统帮助我们提高了30%的转化率，显著降低了营销成本。” — 食品行业</blockquote>
+            <blockquote class="p-4 bg-white/5 rounded">“关键词矩阵让我们的海外流量质量显著提升。” — 电子元器件</blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community & Support -->
+    <section id="community" class="py-16 bg-white/4">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl font-bold">加入 10,000+ 创新者</h2>
+          <p class="text-gray-300 mt-3">免费下载 AISEO 矩阵、冷邮件模板，并加入我们的多语言社区。</p>
+          <div class="mt-4 flex gap-3">
+            <a class="px-4 py-2 rounded bg-white/5 border border-white/10" href="#">获取 AISEO 矩阵</a>
+            <a class="px-4 py-2 rounded border border-white/10" href="#">加入社区</a>
+          </div>
+        </div>
+        <div>
+          <div class="rounded-xl bg-black/20 p-4 card-shadow">
+            <div class="text-sm text-gray-300 mb-2">AI 客服（示意）</div>
+            <div class="bg-black/10 p-3 rounded h-48 overflow-auto text-sm text-gray-200">用户：如何开始免费试用？<br/>客服：点击右上角“免费试用”即可注册并获得 7 天高级体验。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investors -->
+    <section id="investors" class="py-16">
+      <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-3xl font-bold">投资者与合作伙伴</h2>
+          <p class="text-gray-300 mt-3">ARR: $30M — 预计年底目标 $360M。创始团队来自 Google & OpenAI，技术与业务双核驱动。</p>
+          <div class="mt-4 flex gap-3">
+            <a class="px-4 py-2 rounded border border-white/10" href="#">联系我们</a>
+            <a class="px-4 py-2 rounded border border-white/10" href="#">下载投资包</a>
+          </div>
+        </div>
+        <div>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">AWS</div>
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">Azure</div>
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">DigiKey</div>
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">Costco</div>
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">物流</div>
+            <div class="bg-white/5 rounded p-4 flex items-center justify-center">电商平台</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-12 border-t border-white/6 pt-8 pb-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6 text-sm text-gray-400">
+      <div>
+        <div class="font-semibold text-white">Simieye AI</div>
+        <div class="mt-2">让 AI 与易经智慧，助力品牌出海。</div>
+      </div>
+      <div class="flex flex-col">
+        <a class="hover:underline" href="#features">功能</a>
+        <a class="hover:underline" href="#cases">案例</a>
+        <a class="hover:underline" href="#pricing">定价</a>
+      </div>
+      <div class="flex flex-col items-end">
+        <div class="flex gap-3">
+          <div class="w-8 h-8 rounded bg-white/6 flex items-center justify-center">in</div>
+          <div class="w-8 h-8 rounded bg-white/6 flex items-center justify-center">tiktok</div>
+          <div class="w-8 h-8 rounded bg-white/6 flex items-center justify-center">yt</div>
+        </div>
+        <div class="mt-3 text-xs text-gray-500">隐私政策 · GDPR · CCPA · ISO27001</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (simple)
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    mobileBtn?.addEventListener('click', ()=>{
+      alert('移动端菜单示意：将展示导航与 CTA');
+    });
+
+    // Language selector hook (demo: swap simple strings)
+    const langSelect = document.getElementById('langSelect');
+    langSelect?.addEventListener('change', (e)=>{
+      const v = e.target.value;
+      if(v === 'en') alert('切换到 English（示意）：需要多语言内容替换与本地化');
+      if(v === 'ru') alert('切换到 Русский（示意）：需要多语言内容替换与本地化');
+      if(v === 'zh') alert('切换到 简体中文（示意）');
+    });
+  </script>
+</body>
+</html> 
